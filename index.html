@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deisgner Digital - Designer Gráfico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cor-1: #8b5cf6;
+            --cor-2: #3b82f6;
+            --cor-3: #06b6d4;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* FUNDO GERAL COM ANIMAÇÕES VOLTANDO */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: #050505;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            animation: moveOrb 20s infinite alternate ease-in-out;
+        }
+
+        .orb-1 { width: 400px; height: 400px; background: var(--cor-1); top: -10%; left: -10%; animation-duration: 15s; }
+        .orb-2 { width: 500px; height: 500px; background: var(--cor-3); bottom: -10%; right: -10%; animation-duration: 25s; animation-delay: -5s; }
+        .orb-3 { width: 300px; height: 300px; background: var(--cor-2); top: 40%; left: 50%; animation-duration: 18s; animation-delay: -2s; }
+
+        @keyframes moveOrb {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            50% { transform: translate(20vw, 10vh) scale(1.1) rotate(90deg); }
+            100% { transform: translate(-5vw, 30vh) scale(0.9) rotate(180deg); }
+        }
+
+        /* CARTÃO PRINCIPAL (ESTILO 1080x1920) */
+        .glass-card {
+            background-color: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2.5rem;
+            
+            /* Proporção 1080x1920 simulada */
+            width: 92%;
+            max-width: 380px; 
+            aspect-ratio: 9 / 16;
+            
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            position: relative;
+            z-index: 10;
+            overflow: hidden; /* Garante que a foto de fundo não saia das bordas */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* IMAGEM DE FUNDO SOMENTE DENTRO DO CARTÃO */
+        .card-bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* COLOQUE O LINK DA SUA IMAGEM DE FUNDO DO CARTÃO AQUI */
+            background-image: url('https://i.ibb.co/9HWgkHwZ/bg.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3; /* Ajuste a opacidade para não atrapalhar a leitura */
+            z-index: -1;
+        }
+
+        /* CLASSE DA BORDA ANIMADA */
+        .animated-border {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 9999px;
+            padding: 3px; 
+            background: linear-gradient(90deg, var(--cor-1), var(--cor-2), var(--cor-3), var(--cor-1));
+            background-size: 300% 100%;
+            animation: borderRotate 3s linear infinite;
+        }
+
+        @keyframes borderRotate {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+
+        .profile-wrapper {
+            width: 130px;
+            height: 130px;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #000;
+            background: #111;
+        }
+
+        .btn-container {
+            width: 100%;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-link {
+            width: 100%;
+            padding: 14px;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            text-align: center;
+            background: #000;
+            border-radius: 9999px;
+            display: block;
+        }
+
+        .btn-container:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.2);
+            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .glow-text {
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- ANIMAÇÕES DE FUNDO DA PÁGINA -->
+    <div class="bg-container">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="glass-card">
+        <!-- IMAGEM DE FUNDO RESTRITA AO CARTÃO -->
+        <div class="card-bg-image"></div>
+        
+        <div class="profile-wrapper animated-border">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop" 
+                 alt="Foto de Perfil" 
+                 class="profile-img">
+        </div>
+
+        <h1 class="text-3xl font-bold uppercase mb-2 glow-text tracking-tighter text-center">Designer Digital</h1>
+        
+        <div class="bg-indigo-500/20 border border-indigo-400/30 px-5 py-1 rounded-full mb-8">
+            <span class="text-[10px] uppercase tracking-[0.3em] text-indigo-200 font-bold">designer gráfico</span>
+        </div>
+
+        <div class="w-full">
+            <div class="btn-container animated-border">
+                <a href="#" class="btn-link">Portfólio</a>
+            </div>
+            
+            <div class="btn-container animated-border">
+                <a href="#" class="btn-link">YouTube</a>
+            </div>
+            
+            <div class="btn-container animated-border">
+                <a href="#" class="btn-link">Cursos</a>
+            </div>
+            
+            <div class="btn-container animated-border">
+                <a href="#" class="btn-link">WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="mt-8 text-[9px] text-white/30 tracking-[0.3em] uppercase">
+           Designer Digital • 2026
+        </div>
+    </div>
+
+</body>
+</html>
